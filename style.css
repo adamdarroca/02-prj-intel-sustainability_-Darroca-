@@ -147,7 +147,7 @@ section {
    MILESTONE CARDS (Mobile View)
    ========================================== */
 
-.card {
+section > div {
   /* Mobile: Full width vertical cards */
   width: 100%;
   flex-shrink: 0;
@@ -164,7 +164,7 @@ section {
   overflow: hidden;
 }
 
-.card::before {
+section > div::before {
   content: '';
   position: absolute;
   top: 0;
@@ -178,7 +178,7 @@ section {
 }
 
 /* Blurred background layer on hover (keeps text sharp) */
-.card::after {
+section > div::after {
   content: '';
   position: absolute;
   top: 0;
@@ -197,13 +197,13 @@ section {
 }
 
 /* Keep all text above the blur layer */
-.card > * {
+section > div > * {
   position: relative;
   z-index: 1;
 }
 
 /* Card Heading Group (year + title) */
-.card .card-heading {
+section > div .card-heading {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -211,7 +211,7 @@ section {
 }
 
 /* Card Year Badge */
-.card h2 {
+section > div h2 {
   font-size: 1rem;
   font-weight: 700;
   color: var(--color-intel-blue);
@@ -223,7 +223,7 @@ section {
 }
 
 /* Card Title - Hidden by default, visible on hover */
-.card h3 {
+section > div h3 {
   font-size: 1rem;
   font-weight: 600;
   color: var(--color-intel-blue);
@@ -239,7 +239,7 @@ section {
 }
 
 /* Card Description - Hidden by default, visible on hover */
-.card p {
+section > div p {
   font-size: 0.95rem;
   color: var(--color-dark-grey);
   line-height: 1.8;
@@ -250,13 +250,13 @@ section {
 }
 
 /* Keep all cards the same height on mobile */
-.card {
+section > div {
   min-height: 260px;
 }
 
 /* Mobile: make later cards match the early card height */
 @media (max-width: 767px) {
-  .card:nth-child(n+5) {
+  section > div:nth-child(n+5) {
     height: 260px;
   }
 }
@@ -266,31 +266,31 @@ section {
    CARD HOVER EFFECTS
    ========================================== */
 
-.card:hover {
+section > div:hover {
   border-color: var(--color-white);
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
   background-color: transparent;
 }
 
-.card:hover::before {
+section > div:hover::before {
   opacity: 1;
 }
 
-.card:hover::after {
+section > div:hover::after {
   opacity: 1;
 }
 
-.card:hover h2 {
+section > div:hover h2 {
   color: var(--color-intel-blue);
   text-shadow: 0 2px 4px rgba(0, 113, 197, 0.2);
 }
 
-.card:hover h3 {
+section > div:hover h3 {
   color: var(--color-intel-blue);
 }
 
-.card:hover p {
+section > div:hover p {
   opacity: 1;
   visibility: visible;
 }
@@ -301,100 +301,100 @@ section {
    ========================================== */
 
 /* Card 1: 1968 - 1960s processor */
-.card[data-year="1968"] {
+section > div:nth-child(1) {
   background-image:
-    url('img/1960s.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/1960s.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 2: 1971 - First Microprocessor */
-.card[data-year="1971"] {
+section > div:nth-child(2) {
   background-image:
-    url('img/1971.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/1971.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 3: 1978 - 8086 Processor */
-.card[data-year="1978"] {
+section > div:nth-child(3) {
   background-image:
-    url('img/1978.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/1978.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 4: 1985 - 386 Processor */
-.card[data-year="1985"] {
+section > div:nth-child(4) {
   background-image:
-    url('img/1985.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/1985.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 5: 2006 - Peak GHG Emissions */
-.card[data-year="2006"] {
+section > div:nth-child(5) {
   background-image:
-    url('img/2006.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/2006.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 6: 2020 - RISE Strategy */
-.card[data-year="2020"] {
+section > div:nth-child(6) {
   background-image:
-    url('img/2020.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/2020.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 7: 2022 - Net-Zero By 2040 */
-.card[data-year="2022"] {
+section > div:nth-child(7) {
   background-image:
-    url('img/2022.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/2022.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 8: 2023 - Renewable Electricity */
-.card[data-year="2023"] {
+section > div:nth-child(8) {
   background-image:
-    url('img/2023.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/2023.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Card 9: 2024 - Sustainability Summit */
-.card[data-year="2024"] {
+section > div:nth-child(9) {
   background-image:
-    url('img/2024.png'),
-    linear-gradient(var(--color-white), var(--color-white));
-  background-size: 83.333% 66.666%, 100% 33.333%;
-  background-position: center calc(100% - 8px), top;
+    linear-gradient(var(--color-white), var(--color-white)),
+    url('img/2024.png');
+  background-size: 100% 33.333%, 83.333% 66.666%;
+  background-position: top, center calc(100% - 8px);
   background-repeat: no-repeat;
 }
 
 /* Phone-size tweak: make the PNG layer shorter so it looks clearer */
 @media (max-width: 480px) {
-  .card {
+  section > div {
     /* First value = top white band, second value = PNG area */
-    background-size: 83.333% 66.666%, 100% 33.333%;
+    background-size: 100% 38%, 83.333% 52%;
   }
 }
 
@@ -750,4 +750,3 @@ body > p {
     cursor: pointer;
   }
 }
-
